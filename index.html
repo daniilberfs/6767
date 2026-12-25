@@ -1,39 +1,161 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0f0c">
-  <meta name="description" content="Официальный сайт военной полиции RP-проекта Amazinh RP: устав, законы, личный состав, набор и новости подразделения.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ДОНБАСС ПОРОЖНЯК НЕ ГОНИ">
-  <meta property="og:title" content="ДОНБАСС ПОРОЖНЯК НЕ ГОНИ — военная полиция Amazinh RP">
-  <meta property="og:description" content="Устав, законы, личный состав, набор и новости военной полиции Amazinh RP.">
-  <title>ДОНБАСС ПОРОЖНЯК НЕ ГОНИ — военная полиция Amazinh RP</title>
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/styles.css">
-  <script type="module" src="/js/main.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ДОНБАСС ПОРОЖНЯК НЕ ГОНИ — Amazinh MP</title>
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
-  <div id="app">
-    <div class="boot-screen" role="status" aria-live="polite">
+
+  <header class="site-header">
+    <div class="container header-inner">
       <div>
-        <img class="boot-emblem" src="/assets/emblem.svg" alt="">
-        <p class="boot-title">ДОНБАСС ПОРОЖНЯК НЕ ГОНИ</p>
-        <p class="boot-text">Загрузка данных подразделения…</p>
+        <div class="badge">AMAZINH MILITARY POLICE</div>
+        <h1 id="siteTitle">ДОНБАСС ПОРОЖНЯК НЕ ГОНИ</h1>
+        <p id="siteSubtitle" class="subtitle">Загрузка данных подразделения...</p>
       </div>
+      <nav class="nav">
+        <a href="#about">О подразделении</a>
+        <a href="#staff">Состав</a>
+        <a href="#news">Новости</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#apply">Заявка</a>
+        <a href="/admin" class="admin-link">Админ-панель</a>
+      </nav>
     </div>
-  </div>
-  <div id="toast-root" class="toast-root" aria-live="polite"></div>
-  <noscript>
-    <div class="boot-screen">
-      <div>
-        <img class="boot-emblem" src="/assets/emblem.svg" alt="">
-        <p class="boot-title">Для работы сайта нужен JavaScript</p>
-        <p class="boot-text">Включите JavaScript в настройках браузера и обновите страницу.</p>
-      </div>
-    </div>
-  </noscript>
+  </header>
+
+  <main id="main-content" class="container">
+    <section id="about" class="card">
+      <h2>О подразделении</h2>
+      <p id="aboutText">Загрузка данных подразделения...</p>
+      <div id="divisionStatus" class="status-pill">Загрузка...</div>
+    </section>
+
+    <section id="staff" class="card">
+      <h2>Личный состав</h2>
+      <div id="staffList" class="grid">Загрузка данных подразделения...</div>
+    </section>
+
+    <section id="news" class="card">
+      <h2>Новости и сводки</h2>
+      <div id="newsList" class="stack">Загрузка данных подразделения...</div>
+    </section>
+
+    <section id="gallery" class="card">
+      <h2>Галерея</h2>
+      <div id="galleryList" class="gallery-grid">Загрузка...</div>
+    </section>
+
+    <section id="apply" class="card">
+      <h2>Заявка на вступление / обращение</h2>
+      <form id="applyForm" class="form">
+        <input id="appName" placeholder="Имя / позывной" required />
+        <input id="appAge" placeholder="Возраст" />
+        <input id="appContact" placeholder="Discord / VK / Telegram" />
+        <textarea id="appReason" placeholder="Опыт, причина вступления, ссылки" rows="4"></textarea>
+        <button type="submit">Отправить заявку</button>
+        <div id="applyMsg" class="msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Amazinh Military Police • Все права защищены</div>
+  </footer>
+
+  <script>
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    async function loadSite() {
+      try {
+        const res = await fetch('/api/site');
+        const data = await res.json();
+        const s = data.settings || {};
+
+        document.getElementById('siteTitle').textContent = s.site_title || 'ДОНБАСС ПОРОЖНЯК НЕ ГОНИ';
+        document.getElementById('siteSubtitle').textContent = s.site_subtitle || 'Amazinh Military Police';
+        document.getElementById('aboutText').textContent = s.about_text || '';
+        document.getElementById('divisionStatus').textContent = s.division_status || 'Подразделение активно';
+
+        const staff = data.staff || [];
+        document.getElementById('staffList').innerHTML = staff.length
+          ? staff.map(function (m) {
+              return (
+                '<div class="person-card">' +
+                '<strong>' + esc(m.name) + '</strong>' +
+                '<div class="rank">' + esc(m.rank) + ' • ' + esc(m.position) + '</div>' +
+                '<div class="meta">Discord: ' + esc(m.discord || '—') + '</div>' +
+                '<div class="pill">' + esc(m.status) + '</div>' +
+                '</div>'
+              );
+            }).join('')
+          : '<p>Состав пока не заполнен.</p>';
+
+        const news = data.news || [];
+        document.getElementById('newsList').innerHTML = news.length
+          ? news.map(function (n) {
+              return (
+                '<article class="news-item">' +
+                '<h3>' + esc(n.title) + '</h3>' +
+                (n.image ? '<img class="news-img" src="' + esc(n.image) + '" alt="">' : '') +
+                '<p>' + esc(n.content).replace(/\n/g, '<br>') + '</p>' +
+                '<div class="meta">' + esc(n.created_at) + '</div>' +
+                '</article>'
+              );
+            }).join('')
+          : '<p>Новостей пока нет.</p>';
+
+        const gallery = data.gallery || [];
+        document.getElementById('galleryList').innerHTML = gallery.length
+          ? gallery.map(function (g) {
+              return (
+                '<figure class="gallery-item">' +
+                '<img src="' + esc(g.image_url) + '" alt="' + esc(g.title) + '">' +
+                '<figcaption>' + esc(g.title) + '</figcaption>' +
+                '</figure>'
+              );
+            }).join('')
+          : '<p>Галерея пуста.</p>';
+      } catch (e) {
+        document.getElementById('aboutText').textContent = 'Ошибка загрузки данных.';
+      }
+    }
+
+    document.getElementById('applyForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('applyMsg');
+      msg.textContent = 'Отправка...';
+      try {
+        const res = await fetch('/api/applications', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('appName').value,
+            age: document.getElementById('appAge').value,
+            contact: document.getElementById('appContact').value,
+            reason: document.getElementById('appReason').value
+          })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          msg.textContent = 'Заявка успешно отправлена!';
+          e.target.reset();
+        } else {
+          msg.textContent = data.error || 'Ошибка отправки';
+        }
+      } catch (err) {
+        msg.textContent = 'Ошибка сети';
+      }
+    });
+
+    loadSite();
+  </script>
 </body>
 </html>
