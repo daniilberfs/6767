@@ -51,7 +51,7 @@ function checkOrigin(req) {
   if (!allowed.has(originHost)) {
     throw new HttpError(403, 'Запрос с недопустимого источника', 'forbidden');
   }
-const express = require('express');
+import express from 'express';
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
