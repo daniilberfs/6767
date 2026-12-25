@@ -16,8 +16,8 @@ if (fs.existsSync(envPath) && typeof process.loadEnvFile === 'function') {
   }
 }
 
-const port = Number(process.env.PORT || 3000);
-const host = process.env.HOST || process.env.IP || '127.0.0.1';
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, '0.0.0.0', () => { ... });
 
 if (!Number.isInteger(port) || port <= 0 || port > 65535) {
   console.error('Некорректный порт в переменной PORT');
