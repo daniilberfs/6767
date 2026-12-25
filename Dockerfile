@@ -1,4 +1,4 @@
-FROM node:20-bookworm-slim
+FROM node:24-bookworm-slim
 
 WORKDIR /app
 
@@ -16,6 +16,7 @@ RUN mkdir -p /app/db-init /app/data && \
 
 ENV PORT=8080
 ENV NODE_ENV=production
+ENV NODE_NO_WARNINGS=1
 
 EXPOSE 8080
 
