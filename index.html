@@ -5,101 +5,407 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ДОНБАСС ПОРОЖНЯК НЕ ГОНИ — Amazinh MP</title>
   <style>
+    :root {
+      --bg: #0a0e14;
+      --panel: #11161e;
+      --panel-2: #161d27;
+      --line: #1f2937;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --tactical-green: #00ff41;
+      --gold: #d4af37;
+      --red: #e63946;
+      --ice: #a5d8ff;
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: #0d1117;
-      color: #e6edf3;
-      line-height: 1.55;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(1200px 800px at 80% -10%, rgba(0, 255, 65, 0.06), transparent 60%),
+        radial-gradient(1000px 700px at 10% 110%, rgba(212, 175, 55, 0.05), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
     }
-    a { color: #58a6ff; }
+
+    /* --- Снег --- */
+    .snowfall {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .snowfall span {
+      position: absolute;
+      top: -10px;
+      color: #fff;
+      opacity: 0.7;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* --- Гирлянда --- */
+    .garland {
+      position: relative;
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1f2937 0 12px,
+        #2b3648 12px 14px
+      );
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .garland::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 8px 50%, var(--gold) 0 2px, transparent 3px),
+                  radial-gradient(circle at 24px 50%, var(--tactical-green) 0 2px, transparent 3px);
+      background-size: 32px 100%;
+      animation: lights 2.8s linear infinite;
+      filter: drop-shadow(0 0 6px rgba(0,255,65,.35));
+    }
+
+    @keyframes lights {
+      to { background-position: 32px 0; }
+    }
+
+    /* --- HUD-рамка --- */
+    .hud {
+      position: relative;
+    }
+
+    .hud::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--line);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+      pointer-events: none;
+    }
+
+    .hud::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid var(--tactical-green);
+      border-right: 2px solid var(--tactical-green);
+      opacity: .7;
+      pointer-events: none;
+    }
+
     .skip-link {
       position: absolute; left: -9999px; top: 0;
-      background: #1f6feb; color: #fff; padding: 8px 14px; z-index: 999;
+      background: var(--tactical-green); color: #001a08;
+      padding: 8px 14px; z-index: 999; font-weight: 800;
     }
     .skip-link:focus { left: 10px; top: 10px; }
+
     .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
     .site-header {
-      background: linear-gradient(180deg, #161b22, #0d1117);
-      border-bottom: 1px solid #30363d;
-      padding: 28px 0 20px;
+      position: relative;
+      padding: 26px 0 20px;
+      background: linear-gradient(180deg, rgba(17,22,30,.96), rgba(10,14,20,.9));
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      z-index: 3;
     }
+
     .header-inner {
       display: flex; flex-wrap: wrap; gap: 20px;
       align-items: center; justify-content: space-between;
     }
+
     .badge {
-      display: inline-block; font-size: 11px; letter-spacing: 1.5px;
-      color: #f0b429; border: 1px solid #f0b429;
-      padding: 3px 9px; border-radius: 4px; margin-bottom: 10px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; letter-spacing: 2px; font-weight: 800;
+      color: var(--gold);
+      border: 1px solid rgba(212,175,55,.45);
+      background: rgba(212,175,55,.06);
+      padding: 4px 10px; border-radius: 2px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
     }
-    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 0.5px; }
-    .subtitle { margin: 0; color: #8b949e; font-size: 15px; }
+
+    .badge::before {
+      content: "❄";
+      font-size: 13px;
+      color: var(--ice);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 900;
+      color: #f8fafc;
+      text-shadow: 0 0 22px rgba(0,255,65,.12);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: .4px;
+    }
+
     .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+
     .nav a {
-      color: #c9d1d9; text-decoration: none;
-      padding: 7px 12px; border-radius: 8px; font-size: 14px;
-      background: #161b22; border: 1px solid #30363d;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: .2s ease;
     }
-    .nav a:hover { background: #21262d; color: #fff; }
-    .admin-link { border-color: #1f6feb !important; color: #79c0ff !important; }
-    main { padding: 26px 16px 50px; display: grid; gap: 20px; }
+
+    .nav a:hover {
+      border-color: var(--tactical-green);
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(0,255,65,.15), 0 0 16px rgba(0,255,65,.08);
+    }
+
+    .admin-link {
+      border-color: rgba(212,175,55,.55) !important;
+      color: var(--gold) !important;
+    }
+
+    main {
+      padding: 26px 16px 56px;
+      display: grid;
+      gap: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
     .card {
-      background: #161b22; border: 1px solid #30363d;
-      border-radius: 14px; padding: 22px;
+      position: relative;
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--line);
+      padding: 22px;
+      border-radius: 2px;
     }
-    h2 { margin: 0 0 14px; font-size: 20px; color: #f0f6fc; }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid transparent;
+      pointer-events: none;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      width: 6px;
+      height: 18px;
+      background: var(--tactical-green);
+      box-shadow: 0 0 12px rgba(0,255,65,.55);
+    }
+
+    h2::after {
+      content: "//";
+      color: var(--gold);
+      font-size: 13px;
+      margin-left: auto;
+      opacity: .8;
+    }
+
     .status-pill, .pill {
-      display: inline-block; margin-top: 8px; padding: 4px 12px;
-      border-radius: 999px; background: #0f3d2e; color: #56d364;
-      font-size: 13px; border: 1px solid #238636;
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 2px;
+      background: rgba(0,255,65,.08);
+      color: var(--tactical-green);
+      font-size: 12px;
+      border: 1px solid rgba(0,255,65,.35);
+      font-weight: 700;
+      letter-spacing: .6px;
     }
+
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
     }
+
     .person-card {
-      background: #1c2128; border: 1px solid #30363d;
-      border-radius: 10px; padding: 16px;
+      background: #121821;
+      border: 1px solid var(--line);
+      padding: 16px;
+      position: relative;
     }
-    .rank { color: #f0b429; font-size: 14px; margin: 5px 0; font-weight: 600; }
-    .meta { color: #8b949e; font-size: 12px; margin-top: 6px; }
+
+    .person-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      opacity: .7;
+    }
+
+    .rank {
+      color: var(--gold);
+      font-size: 13px;
+      margin: 6px 0;
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
     .stack { display: grid; gap: 14px; }
+
     .news-item {
-      background: #1c2128; border: 1px solid #30363d;
-      border-radius: 10px; padding: 18px;
+      background: #121821;
+      border: 1px solid var(--line);
+      padding: 18px;
+      position: relative;
     }
-    .news-item h3 { margin: 0 0 8px; color: #f0f6fc; }
-    .news-img { max-width: 100%; border-radius: 8px; margin-bottom: 10px; }
+
+    .news-item h3 {
+      margin: 0 0 8px;
+      color: #f8fafc;
+      font-size: 17px;
+      letter-spacing: .3px;
+    }
+
+    .news-img {
+      max-width: 100%;
+      border-radius: 2px;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+    }
+
     .gallery-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
     }
+
     .gallery-item {
-      margin: 0; background: #1c2128; border: 1px solid #30363d;
-      border-radius: 10px; overflow: hidden;
+      margin: 0;
+      background: #121821;
+      border: 1px solid var(--line);
+      overflow: hidden;
     }
-    .gallery-item img { width: 100%; height: 160px; object-fit: cover; display: block; }
-    .gallery-item figcaption { padding: 9px 12px; font-size: 13px; color: #c9d1d9; }
-    .form { display: grid; gap: 10px; max-width: 560px; }
+
+    .gallery-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(.85) contrast(1.05);
+    }
+
+    .gallery-item figcaption {
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+      border-top: 1px solid var(--line);
+    }
+
+    .form {
+      display: grid;
+      gap: 10px;
+      max-width: 560px;
+    }
+
     input, textarea, button {
-      font: inherit; padding: 11px 13px; border-radius: 8px;
-      border: 1px solid #30363d; background: #0d1117; color: #f0f6fc;
+      font: inherit;
+      padding: 11px 13px;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: #0b1017;
+      color: #f1f5f9;
     }
-    input:focus, textarea:focus { outline: none; border-color: #1f6feb; }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--tactical-green);
+      box-shadow: 0 0 0 3px rgba(0,255,65,.1);
+    }
+
     button {
-      background: #238636; border: none; cursor: pointer;
-      font-weight: 700; color: #fff;
+      background: var(--tactical-green);
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      color: #001a08;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: .2s ease;
     }
-    button:hover { background: #2ea043; }
-    .msg { min-height: 20px; font-size: 14px; color: #79c0ff; }
+
+    button:hover {
+      background: #33ff66;
+      box-shadow: 0 0 22px rgba(0,255,65,.35);
+    }
+
+    .msg {
+      min-height: 20px;
+      font-size: 14px;
+      color: var(--ice);
+    }
+
     .footer {
-      border-top: 1px solid #30363d; padding: 20px 0;
-      color: #8b949e; font-size: 13px; text-align: center;
+      border-top: 1px solid var(--line);
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      letter-spacing: .5px;
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <!-- Снег -->
+  <div class="snowfall" id="snowfall"></div>
+
+  <!-- Гирлянда -->
+  <div class="garland"></div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -120,28 +426,28 @@
   </header>
 
   <main id="main-content" class="container">
-    <section id="about" class="card">
+    <section id="about" class="card hud">
       <h2>О подразделении</h2>
       <p id="aboutText">Загрузка данных подразделения...</p>
       <div id="divisionStatus" class="status-pill">Загрузка...</div>
     </section>
 
-    <section id="staff" class="card">
+    <section id="staff" class="card hud">
       <h2>Личный состав</h2>
       <div id="staffList" class="grid">Загрузка данных подразделения...</div>
     </section>
 
-    <section id="news" class="card">
+    <section id="news" class="card hud">
       <h2>Новости и сводки</h2>
       <div id="newsList" class="stack">Загрузка данных подразделения...</div>
     </section>
 
-    <section id="gallery" class="card">
+    <section id="gallery" class="card hud">
       <h2>Галерея</h2>
       <div id="galleryList" class="gallery-grid">Загрузка...</div>
     </section>
 
-    <section id="apply" class="card">
+    <section id="apply" class="card hud">
       <h2>Заявка на вступление / обращение</h2>
       <form id="applyForm" class="form">
         <input id="appName" placeholder="Имя / позывной" required />
@@ -159,6 +465,23 @@
   </footer>
 
   <script>
+    // --- Снег ---
+    (function () {
+      const container = document.getElementById('snowfall');
+      if (!container) return;
+      const flakes = ['❄', '❅', '❆', '✦'];
+      for (let i = 0; i < 42; i++) {
+        const s = document.createElement('span');
+        s.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.fontSize = (8 + Math.random() * 14) + 'px';
+        s.style.opacity = (0.25 + Math.random() * 0.6).toFixed(2);
+        s.style.animationDuration = (8 + Math.random() * 14) + 's';
+        s.style.animationDelay = (-Math.random() * 14) + 's';
+        container.appendChild(s);
+      }
+    })();
+
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
