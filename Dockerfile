@@ -14,8 +14,11 @@ RUN mkdir -p /app/db-init /app/data && \
     rm -f /app/amazinh-mp.db-shm /app/amazinh-mp.db-wal /app/data/amazinh-mp.db-shm /app/data/amazinh-mp.db-wal && \
     chmod +x /app/start.sh
 
-ENV PORT=3000
+ENV PORT=8080
+ENV DATA_DIR=/app/data
+ENV DB_PATH=/app/data/amazinh-mp.db
 ENV NODE_ENV=production
-EXPOSE 3000
+
+EXPOSE 8080
 
 CMD ["sh", "/app/start.sh"]
