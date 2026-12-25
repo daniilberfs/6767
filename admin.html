@@ -1,30 +1,93 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b09">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Админ-панель — ДОНБАСС ПОРОЖНЯК НЕ ГОНИ</title>
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/admin.css">
-  <script type="module" src="/js/admin.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ-панель — Amazinh MP</title>
+  <link rel="stylesheet" href="/admin.css" />
 </head>
 <body>
-  <div id="admin-app">
-    <div class="admin-loading" role="status" aria-live="polite">
-      <div class="spinner" aria-hidden="true"></div>
-      <span>Проверка доступа…</span>
-    </div>
-  </div>
-  <div id="toast-root" class="toast-root" aria-live="polite"></div>
-  <noscript>
-    <div class="login-screen">
-      <div class="login-card">
-        <h1 class="login-title">Нужен JavaScript</h1>
-        <p class="login-desc">Админ-панель не может работать без JavaScript. Включите его в настройках браузера и обновите страницу.</p>
+  <div class="admin-wrap">
+    <header class="admin-header">
+      <h1>Админ-панель Amazinh MP</h1>
+      <div>
+        <a href="/" class="link">На сайт</a>
+        <button id="logoutBtn" class="btn-secondary" style="display:none">Выйти</button>
       </div>
-    </div>
-  </noscript>
+    </header>
+
+    <section id="loginView" class="panel">
+      <h2>Вход</h2>
+      <form id="loginForm" class="form">
+        <input id="loginInput" placeholder="Логин" value="admin" required />
+        <input id="passInput" type="password" placeholder="Пароль" required />
+        <button type="submit">Войти</button>
+        <div id="loginMsg" class="msg"></div>
+      </form>
+      <p class="hint">По умолчанию: логин <code>admin</code>, пароль <code>amazinh123</code> (или из переменных <code>ADMIN_LOGIN</code> / <code>ADMIN_PASSWORD</code>).</p>
+    </section>
+
+    <section id="adminView" style="display:none">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabSettings">Настройки</button>
+        <button class="tab-btn" data-tab="tabStaff">Состав</button>
+        <button class="tab-btn" data-tab="tabNews">Новости</button>
+        <button class="tab-btn" data-tab="tabApps">Заявки</button>
+        <button class="tab-btn" data-tab="tabGallery">Галерея</button>
+      </div>
+
+      <div id="tabSettings" class="tab-panel panel active">
+        <h2>Настройки сайта</h2>
+        <div class="form">
+          <input id="setTitle" placeholder="Заголовок сайта" />
+          <input id="setSubtitle" placeholder="Подзаголовок" />
+          <input id="setStatus" placeholder="Статус подразделения" />
+          <textarea id="setAbout" rows="4" placeholder="Текст о подразделении"></textarea>
+          <button id="saveSettingsBtn">Сохранить настройки</button>
+          <div id="settingsMsg" class="msg"></div>
+        </div>
+      </div>
+
+      <div id="tabStaff" class="tab-panel panel">
+        <h2>Личный состав</h2>
+        <div class="form row-form">
+          <input id="staffName" placeholder="Имя / позывной" />
+          <input id="staffRank" placeholder="Звание" />
+          <input id="staffPos" placeholder="Должность" />
+          <input id="staffDiscord" placeholder="Discord" />
+          <input id="staffStatus" placeholder="Статус" value="Активен" />
+          <button id="addStaffBtn">Добавить</button>
+        </div>
+        <div id="staffAdminList" class="admin-list"></div>
+      </div>
+
+      <div id="tabNews" class="tab-panel panel">
+        <h2>Новости</h2>
+        <div class="form">
+          <input id="newsTitle" placeholder="Заголовок новости" />
+          <input id="newsImage" placeholder="Ссылка на картинку (необязательно)" />
+          <textarea id="newsContent" rows="4" placeholder="Текст новости"></textarea>
+          <button id="addNewsBtn">Опубликовать</button>
+        </div>
+        <div id="newsAdminList" class="admin-list"></div>
+      </div>
+
+      <div id="tabApps" class="tab-panel panel">
+        <h2>Заявки</h2>
+        <div id="appsAdminList" class="admin-list"></div>
+      </div>
+
+      <div id="tabGallery" class="tab-panel panel">
+        <h2>Галерея</h2>
+        <div class="form row-form">
+          <input id="galTitle" placeholder="Подпись" />
+          <input id="galUrl" placeholder="Ссылка на изображение" />
+          <button id="addGalBtn">Добавить</button>
+        </div>
+        <div id="galAdminList" class="admin-list"></div>
+      </div>
+    </section>
+  </div>
+  <script src="/admin.js"></script>
 </body>
 </html>
