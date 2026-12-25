@@ -43,7 +43,6 @@ export function migrate(db) {
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
-
     CREATE UNIQUE INDEX IF NOT EXISTS idx_pages_system_kind
       ON pages(kind) WHERE kind <> 'custom';
 
@@ -59,8 +58,8 @@ export function migrate(db) {
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
-
-    CREATE INDEX IF NOT EXISTS idx_subdivisions_parent ON subdivisions(parent_id, position, id);
+    CREATE INDEX IF NOT EXISTS idx_subdivisions_parent
+      ON subdivisions(parent_id, position, id);
 
     CREATE TABLE IF NOT EXISTS staff (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -88,7 +87,6 @@ export function migrate(db) {
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
-
     CREATE TABLE IF NOT EXISTS regulation_articles (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       regulation_id INTEGER NOT NULL REFERENCES regulations(id) ON DELETE CASCADE,
@@ -97,6 +95,10 @@ export function migrate(db) {
       text TEXT NOT NULL DEFAULT '',
       position INTEGER NOT NULL DEFAULT 0
     );
+    CREATE INDEX IF NOT EXISTS idx_regulations_kind
+      ON regulations(kind, position, id);
+    CREATE INDEX IF NOT EXISTS idx_articles_regulation
+      ON regulation_articles(regulation_id, position, id);
 
     CREATE TABLE IF NOT EXISTS news (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -111,6 +113,8 @@ export function migrate(db) {
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
+    CREATE INDEX IF NOT EXISTS idx_news_date
+      ON news(is_published, is_pinned, published_at);
 
     CREATE TABLE IF NOT EXISTS gallery (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -131,28 +135,38 @@ export function migrate(db) {
       timezone TEXT NOT NULL DEFAULT '',
       experience TEXT NOT NULL DEFAULT '',
       motivation TEXT NOT NULL,
-      status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'in_progress', 'accepted', 'rejected')),
+      status TEXT NOT NULL DEFAULT 'new'
+        CHECK (status IN ('new', 'in_progress', 'accepted', 'rejected')),
       admin_note TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
-
-    CREATE INDEX IF NOT EXISTS idx_staff_order ON staff(sort_order, id);
-    CREATE INDEX IF NOT EXISTS idx_regulations_kind ON regulations(kind, position, id);
-    CREATE INDEX IF NOT EXISTS idx_articles_regulation ON regulation_articles(regulation_id, position, id);
-    CREATE INDEX IF NOT EXISTS idx_news_date ON news(is_published, is_pinned, published_at);
-    CREATE INDEX IF NOT EXISTS idx_applications_created ON applications(created_at);
+    CREATE INDEX IF NOT EXISTS idx_applications_created
+      ON applications(created_at);
   `);
 
-  // Безопасное обновление уже существующей базы: добавляем колонку связи с иерархией.
+  // Безопасное обновление уже существующей базы:
+  // добавляем недостающие колонки в таблицу staff.
   const staffColumns = db
     .prepare('PRAGMA table_info(staff)')
     .all()
     .map((column) => column.name);
+
   if (!staffColumns.includes('subdivision_id')) {
     db.exec(
       'ALTER TABLE staff ADD COLUMN subdivision_id INTEGER REFERENCES subdivisions(id) ON DELETE SET NULL',
     );
   }
-  db.exec('CREATE INDEX IF NOT EXISTS idx_staff_subdivision ON staff(subdivision_id);');
+
+  if (!staffColumns.includes('sort_order')) {
+    db.exec(
+      'ALTER TABLE staff ADD COLUMN sort_order INTEGER NOT NULL DEFAULT 0',
+    );
+  }
+
+  // Индексы для staff создаём после миграции колонок.
+  db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_staff_order ON staff(sort_order, id);
+    CREATE INDEX IF NOT EXISTS idx_staff_subdivision ON staff(subdivision_id);
+  `);
 }
