@@ -1,8 +1,5 @@
-node_modules
 .git
-.env
-data
-.tools
-publish
-tests
+node_modules
 *.log
+*.db-wal
+*.db-shm
