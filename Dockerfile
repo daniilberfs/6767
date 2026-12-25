@@ -1,27 +1,31 @@
-# Образ для Fly.io (тариф Free: $5/мес расходов покрываются при привязанной
-# карте) и других хостингов с Docker. Сайту нужен постоянный диск /app/data.
-FROM node:24-bookworm-slim
-
-ENV NODE_ENV=production \
-    HOST=0.0.0.0 \
-    PORT=3000 \
-    DATA_DIR=/app/data
+FROM node:20-bookworm-slim
 
 WORKDIR /app
 
-COPY package.json ./
-COPY server ./server
-COPY public ./public
+RUN apt-get update && apt-get install -y python3 make g++ && rm -rf /var/lib/apt/lists/*
 
-# Запускаемся от root, чтобы постоянный том Fly Volume был гарантированно
-# доступен на запись (Fly монтирует тома с владельцем root).
-RUN mkdir -p /app/data
+COPY package*.json ./
+RUN npm install --omit=dev || npm install
 
-# Постоянный диск подключается томом хостинга в /app/data (VOLUME в Dockerfile
-# не поддерживается Railway; для Fly тома задаются в fly.toml, для Docker — в compose).
+COPY . .
+
+# Сохраняем стартовую базу отдельно, чтобы постоянный диск (Volume) не затёр её
+RUN mkdir -p /app/db-init && \
+    if [ -f /app/amazinh-mp.db ]; then cp /app/amazinh-mp.db /app/db-init/amazinh-mp.db; \
+    elif [ -f /app/data/amazinh-mp.db ]; then cp /app/data/amazinh-mp.db /app/db-init/amazinh-mp.db; fi && \
+    rm -f /app/db-init/*.db-wal /app/db-init/*.db-shm /app/amazinh-mp.db-wal /app/amazinh-mp.db-shm
+
+ENV DB_PATH=/app/data/amazinh-mp.db
+ENV DATA_DIR=/app/data
+
 EXPOSE 3000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
-
-CMD ["node", "--env-file-if-exists=.env", "server/index.js"]
+CMD ["sh", "-c", "\
+  mkdir -p /app/data && \
+  rm -f /app/amazinh-mp.db-wal /app/amazinh-mp.db-shm /app/data/amazinh-mp.db-wal /app/data/amazinh-mp.db-shm && \
+  if [ ! -f /app/data/amazinh-mp.db ] && [ -f /app/db-init/amazinh-mp.db ]; then cp /app/db-init/amazinh-mp.db /app/data/amazinh-mp.db; fi && \
+  if [ -f /app/data/amazinh-mp.db ] && [ ! -L /app/amazinh-mp.db ]; then rm -f /app/amazinh-mp.db; ln -s /app/data/amazinh-mp.db /app/amazinh-mp.db; fi && \
+  if [ -f /app/server/index.js ]; then node /app/server/index.js; \
+  elif [ -f /app/app.js ]; then node /app/app.js; \
+  else npm start; fi \
+"]
