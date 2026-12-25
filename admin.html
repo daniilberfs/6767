@@ -4,7 +4,61 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Админ-панель — Amazinh MP</title>
-  <link rel="stylesheet" href="/admin.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+    }
+    .admin-wrap { max-width: 1000px; margin: 0 auto; padding: 22px 16px 60px; }
+    .admin-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; gap: 12px; flex-wrap: wrap;
+    }
+    .admin-header h1 { margin: 0; font-size: 22px; }
+    .link { color: #79c0ff; text-decoration: none; margin-right: 12px; }
+    .panel {
+      background: #161b22; border: 1px solid #30363d;
+      border-radius: 12px; padding: 22px; margin-bottom: 20px;
+    }
+    .form { display: grid; gap: 10px; max-width: 600px; }
+    .row-form {
+      max-width: none; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      align-items: center;
+    }
+    input, textarea, button {
+      font: inherit; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid #30363d; background: #0d1117; color: #f0f6fc;
+    }
+    button {
+      background: #1f6feb; border: none; cursor: pointer; font-weight: 700; color: #fff;
+    }
+    button:hover { background: #388bfd; }
+    .btn-secondary { background: #30363d; }
+    .msg { min-height: 20px; color: #79c0ff; }
+    .hint { color: #8b949e; font-size: 13px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { background: #21262d; }
+    .tab-btn.active { background: #1f6feb; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .admin-list { display: grid; gap: 10px; margin-top: 16px; }
+    .admin-item {
+      background: #1c2128; border: 1px solid #30363d;
+      border-radius: 8px; padding: 12px;
+      display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    }
+    .admin-item button { background: #da3633; padding: 6px 10px; font-size: 13px; }
+    .admin-item button:hover { background: #f85149; }
+    .btn-col { display: grid; gap: 6px; }
+    .thumb { width: 60px; height: 40px; object-fit: cover; border-radius: 4px; vertical-align: middle; }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: #1f6feb; font-size: 12px;
+    }
+  </style>
 </head>
 <body>
   <div class="admin-wrap">
@@ -24,7 +78,7 @@
         <button type="submit">Войти</button>
         <div id="loginMsg" class="msg"></div>
       </form>
-      <p class="hint">По умолчанию: логин <code>admin</code>, пароль <code>amazinh123</code> (или из переменных <code>ADMIN_LOGIN</code> / <code>ADMIN_PASSWORD</code>).</p>
+      <p class="hint">По умолчанию: логин <code>admin</code>, пароль <code>amazinh123</code> (или из переменных Railway <code>ADMIN_LOGIN</code> / <code>ADMIN_PASSWORD</code>).</p>
     </section>
 
     <section id="adminView" style="display:none">
