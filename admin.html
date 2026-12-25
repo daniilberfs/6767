@@ -5,58 +5,151 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Админ-панель — Amazinh MP</title>
   <style>
+    :root {
+      --bg: #0a0e14;
+      --panel: #11161e;
+      --panel-2: #161d27;
+      --line: #1f2937;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --tactical-green: #00ff41;
+      --gold: #d4af37;
+      --red: #e63946;
+      --ice: #a5d8ff;
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: #0d1117;
-      color: #e6edf3;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(1000px 700px at 80% -10%, rgba(0, 255, 65, 0.05), transparent 55%),
+        var(--bg);
+      color: var(--text);
     }
-    .admin-wrap { max-width: 1000px; margin: 0 auto; padding: 22px 16px 60px; }
+
+    .admin-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 22px 16px 60px;
+    }
+
     .admin-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 20px; gap: 12px; flex-wrap: wrap;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .admin-header h1 { margin: 0; font-size: 22px; }
-    .link { color: #79c0ff; text-decoration: none; margin-right: 12px; }
+
+    .admin-header h1 {
+      margin: 0;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .link {
+      color: var(--ice);
+      text-decoration: none;
+      margin-right: 12px;
+    }
+
     .panel {
-      background: #161b22; border: 1px solid #30363d;
-      border-radius: 12px; padding: 22px; margin-bottom: 20px;
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--line);
+      padding: 22px;
+      margin-bottom: 20px;
+      border-radius: 2px;
     }
+
     .form { display: grid; gap: 10px; max-width: 600px; }
+
     .row-form {
-      max-width: none; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      max-width: none;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       align-items: center;
     }
+
     input, textarea, button {
-      font: inherit; padding: 10px 12px; border-radius: 8px;
-      border: 1px solid #30363d; background: #0d1117; color: #f0f6fc;
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: #0b1017;
+      color: #f1f5f9;
     }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--tactical-green);
+    }
+
     button {
-      background: #1f6feb; border: none; cursor: pointer; font-weight: 700; color: #fff;
+      background: var(--tactical-green);
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      color: #001a08;
+      text-transform: uppercase;
+      letter-spacing: .8px;
     }
-    button:hover { background: #388bfd; }
-    .btn-secondary { background: #30363d; }
-    .msg { min-height: 20px; color: #79c0ff; }
-    .hint { color: #8b949e; font-size: 13px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .tab-btn { background: #21262d; }
-    .tab-btn.active { background: #1f6feb; }
+
+    button:hover { background: #33ff66; }
+
+    .btn-secondary { background: #374151; color: #f1f5f9; }
+    .btn-secondary:hover { background: #4b5563; }
+
+    .msg { min-height: 20px; color: var(--ice); }
+    .hint { color: var(--muted); font-size: 13px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn { background: #1f2937; color: #e2e8f0; }
+    .tab-btn.active { background: var(--tactical-green); color: #001a08; }
+
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
+
     .admin-list { display: grid; gap: 10px; margin-top: 16px; }
+
     .admin-item {
-      background: #1c2128; border: 1px solid #30363d;
-      border-radius: 8px; padding: 12px;
-      display: flex; justify-content: space-between; gap: 12px; align-items: center;
+      background: #121821;
+      border: 1px solid var(--line);
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
     }
-    .admin-item button { background: #da3633; padding: 6px 10px; font-size: 13px; }
-    .admin-item button:hover { background: #f85149; }
+
+    .admin-item button { background: var(--red); color: #fff; padding: 6px 10px; font-size: 13px; }
+    .admin-item button:hover { background: #ff6b6b; }
+
     .btn-col { display: grid; gap: 6px; }
-    .thumb { width: 60px; height: 40px; object-fit: cover; border-radius: 4px; vertical-align: middle; }
+
+    .thumb {
+      width: 60px;
+      height: 40px;
+      object-fit: cover;
+      vertical-align: middle;
+    }
+
     .tag {
-      display: inline-block; padding: 2px 8px; border-radius: 999px;
-      background: #1f6feb; font-size: 12px;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 2px;
+      background: rgba(0,255,65,.12);
+      border: 1px solid rgba(0,255,65,.35);
+      color: var(--tactical-green);
+      font-size: 12px;
     }
   </style>
 </head>
