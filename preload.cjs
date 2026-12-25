@@ -7,14 +7,17 @@ net.Server.prototype.listen = function (...args) {
     cb = args.pop();
   }
 
-  const envPort = process.env.PORT ? Number(process.env.PORT) : 3000;
+  const envPort = process.env.PORT ? Number(process.env.PORT) : 8080;
   const host = '0.0.0.0';
 
   if (args.length === 0) {
     args = [envPort, host];
   } else if (typeof args[0] === 'object' && args[0] !== null) {
     args[0] = { ...args[0], port: envPort, host };
-  } else if (typeof args[0] === 'number' || (typeof args[0] === 'string' && !isNaN(Number(args[0])))) {
+  } else if (
+    typeof args[0] === 'number' ||
+    (typeof args[0] === 'string' && !isNaN(Number(args[0])))
+  ) {
     args[0] = envPort;
     if (typeof args[1] === 'string') {
       args[1] = host;
