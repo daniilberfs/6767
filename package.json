@@ -1,15 +1,8 @@
 {
-  "name": "amazinh-mp-6767",
+  "name": "amazinh-mp-site",
   "version": "1.0.0",
-  "description": "Amazinh MP — Военная полиция",
-  "main": "app.js",
+  "private": true,
   "scripts": {
-    "start": "node app.js"
-  },
-  "dependencies": {
-    "better-sqlite3": "^11.3.0",
-    "cookie-parser": "^1.4.6",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2"
+    "start": "node server/index.js"
   }
 }
