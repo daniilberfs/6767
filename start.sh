@@ -19,4 +19,4 @@ if [ -f /app/data/amazinh-mp.db ]; then
 fi
 
 echo "=== Запуск app.js на порту ${PORT:-3000} ==="
-exec node -r /app/preload.cjs /app/app.js
+exec node -r /app/preload.cjs /app/app.mjs
