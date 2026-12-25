@@ -1,0 +1,12 @@
+# Не отправлять на Railway локальные данные, секреты и служебные файлы.
+# В образ попадают только package.json, server/ и public/ (см. Dockerfile).
+data/
+.tools/
+.env
+.env.*
+node_modules/
+publish/
+tests/
+scripts/
+*.log
+*.md

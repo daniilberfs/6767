@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="ХРОНИКА СЛУЖБЫ // 06">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b100d"/>
+      <stop offset="0.55" stop-color="#141c16"/>
+      <stop offset="1" stop-color="#1c251c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#a9b68f" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#a9b68f" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#a9b68f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0 H0 V60" fill="none" stroke="#dfe8db" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <pattern id="stripes" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="12" height="26" fill="#a9b68f" fill-opacity="0.16"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#080b09" stop-opacity="0"/>
+      <stop offset="1" stop-color="#080b09" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+  <text x="1170" y="600" text-anchor="end" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="440" font-weight="700" fill="#f0eee6" fill-opacity="0.035">06</text>
+  <g transform="translate(790 120)" fill="none" stroke="#a9b68f">
+    <circle cx="180" cy="250" r="150" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="180" cy="250" r="96" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="8 10"/>
+    <path d="M180 96 V404 M26 250 H334" stroke-opacity="0.28" stroke-width="1.4"/>
+    <ellipse cx="180" cy="152" rx="26" ry="32.5" fill="#a9b68f" fill-opacity="0.16" stroke-opacity="0.75" stroke-width="2.4"/><ellipse cx="120" cy="185" rx="20" ry="25" fill="#a9b68f" fill-opacity="0.16" stroke-opacity="0.75" stroke-width="2.4"/><ellipse cx="240" cy="185" rx="20" ry="25" fill="#a9b68f" fill-opacity="0.16" stroke-opacity="0.75" stroke-width="2.4"/><ellipse cx="76" cy="246" rx="18" ry="22.5" fill="#a9b68f" fill-opacity="0.16" stroke-opacity="0.75" stroke-width="2.4"/><ellipse cx="284" cy="246" rx="18" ry="22.5" fill="#a9b68f" fill-opacity="0.16" stroke-opacity="0.75" stroke-width="2.4"/>
+    <path d="M112 300 C110 246 150 214 180 214 C210 214 250 246 248 300 C246 344 220 364 196 352 C188 348 172 348 164 352 C140 364 114 344 112 300 Z" fill="#a9b68f" fill-opacity="0.16" stroke-opacity="0.8" stroke-width="2.4"/>
+    <text x="180" y="566" text-anchor="middle" font-family="Bahnschrift, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#a9b68f" fill-opacity="0.8">K-9 UNIT / SEARCH &amp; SECURITY</text>
+  </g>
+  <rect x="0" y="640" width="1200" height="110" fill="url(#fade)"/>
+  <rect x="70" y="58" width="54" height="5" fill="#a9b68f"/>
+  <text x="70" y="102" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="4.5" fill="#a9b68f">ХРОНИКА СЛУЖБЫ // 06</text>
+  <g>
+    <text x="70" y="514.3" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="116" font-weight="700" letter-spacing="-1" fill="#f0eee6">РАБОТА</text>
+    <text x="70" y="628.0" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="116" font-weight="700" letter-spacing="-1" fill="#f0eee6">КИНОЛОГОВ</text>
+  </g>
+  <path d="M70 704 H1130" stroke="#f0eee6" stroke-opacity="0.18"/>
+  <text x="70" y="728" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="16" letter-spacing="3.2" fill="#c8cec4" fill-opacity="0.72">AMAZINH RP // ВОЕННАЯ ПОЛИЦИЯ // ДОНБАСС ПОРОЖНЯК НЕ ГОНИ</text>
+  <path d="M1096 22 H1178 V104 M1096 22 H1128 M1178 104 H1146" fill="none" stroke="#f0eee6" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="0" y="726" width="1200" height="24" fill="url(#stripes)"/>
+</svg>

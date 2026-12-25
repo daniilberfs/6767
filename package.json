@@ -1,0 +1,16 @@
+{
+  "name": "amazinh-mp-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Сайт военной полиции Amazinh RP «ДОНБАСС ПОРОЖНЯК НЕ ГОНИ» с админ-панелью",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node --env-file-if-exists=.env --watch server/index.js",
+    "test": "node --test tests/api.test.js",
+    "assets": "node scripts/generate-assets.js"
+  }
+}

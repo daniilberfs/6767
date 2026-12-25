@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="13" fill="#0d120f"/>
+  <path d="M32 5 L55 13 V32 C55 45 45 55 32 60 C19 55 9 45 9 32 V13 Z" fill="#18211a" stroke="#d6b56c" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="32.00,14.50 33.59,18.82 38.18,18.99 34.57,21.83 35.82,26.26 32.00,23.70 28.18,26.26 29.43,21.83 25.82,18.99 30.41,18.82" fill="#f0cf86"/>
+  <text x="32" y="46" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="19" font-weight="700" fill="#f0cf86">MP</text>
+</svg>

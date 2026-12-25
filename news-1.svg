@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="ПРИКАЗ №14 // ПАТРУЛИРОВАНИЕ">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b100d"/>
+      <stop offset="0.55" stop-color="#141c16"/>
+      <stop offset="1" stop-color="#1c251c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#d6b56c" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#d6b56c" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#d6b56c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0 H0 V60" fill="none" stroke="#dfe8db" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <pattern id="stripes" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="12" height="26" fill="#d6b56c" fill-opacity="0.16"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#080b09" stop-opacity="0"/>
+      <stop offset="1" stop-color="#080b09" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+  <text x="1170" y="600" text-anchor="end" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="440" font-weight="700" fill="#f0eee6" fill-opacity="0.035">14</text>
+  <g fill="none" stroke="#d6b56c" transform="translate(935 345)">
+      <circle r="110" stroke-opacity="0.55" stroke-width="2.2"/><circle r="190" stroke-opacity="0.28" stroke-width="1.2"/><circle r="270" stroke-opacity="0.28" stroke-width="1.2"/><circle r="350" stroke-opacity="0.28" stroke-width="1.2"/>
+      <path d="M-380 0 H380 M0 -380 V380" stroke-opacity="0.22" stroke-width="1.2"/>
+      <path d="M0 0 L245 -175 A300 300 0 0 0 290 -76 Z" fill="#d6b56c" fill-opacity="0.14" stroke="none"/>
+      <circle r="7" fill="#d6b56c"/>
+      <circle cx="-142" cy="86" r="5" fill="#d6b56c" fill-opacity="0.85" stroke="none"/>
+      <circle cx="126" cy="-136" r="4.5" fill="#d6b56c" fill-opacity="0.65" stroke="none"/>
+      <path d="M-26 0 H26 M0 -26 V26" stroke-opacity="0.9" stroke-width="2.4"/>
+      <path d="M-190 190 L-120 120 M190 -190 L120 -120" stroke-opacity="0.5" stroke-width="2"/>
+    </g>
+  <rect x="0" y="640" width="1200" height="110" fill="url(#fade)"/>
+  <rect x="70" y="58" width="54" height="5" fill="#d6b56c"/>
+  <text x="70" y="102" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="4.5" fill="#d6b56c">ПРИКАЗ №14 // ПАТРУЛИРОВАНИЕ</text>
+  <g>
+    <text x="70" y="400.6" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="116" font-weight="700" letter-spacing="-1" fill="#f0eee6">НОВЫЙ</text>
+    <text x="70" y="514.3" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="116" font-weight="700" letter-spacing="-1" fill="#f0eee6">ПОРЯДОК</text>
+    <text x="70" y="628.0" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="116" font-weight="700" letter-spacing="-1" fill="#f0eee6">ПАТРУЛЯ</text>
+  </g>
+  <path d="M70 704 H1130" stroke="#f0eee6" stroke-opacity="0.18"/>
+  <text x="70" y="728" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="16" letter-spacing="3.2" fill="#c8cec4" fill-opacity="0.72">AMAZINH RP // ВОЕННАЯ ПОЛИЦИЯ // ДОНБАСС ПОРОЖНЯК НЕ ГОНИ</text>
+  <path d="M1096 22 H1178 V104 M1096 22 H1128 M1178 104 H1146" fill="none" stroke="#f0eee6" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="0" y="726" width="1200" height="24" fill="url(#stripes)"/>
+</svg>

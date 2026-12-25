@@ -1,0 +1,20 @@
+services:
+  site:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DATA_DIR: /app/data
+      TRUST_PROXY: 1
+      COOKIE_SECURE: 1
+      # Задайте логин и пароль администратора при первом запуске (или удалите
+      # переменные — пароль сгенерируется и сохранится в data/ADMIN_CREDENTIALS.txt).
+      # ADMIN_LOGIN: admin
+      # ADMIN_PASSWORD: придумайте-надёжный-пароль
+    volumes:
+      - site-data:/app/data
+
+volumes:
+  site-data:

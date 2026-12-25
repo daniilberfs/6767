@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Эмблема военной полиции">
+  <defs>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#253026"/>
+      <stop offset="0.55" stop-color="#131a15"/>
+      <stop offset="1" stop-color="#0a0e0b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2d692"/>
+      <stop offset="0.5" stop-color="#d6b56c"/>
+      <stop offset="1" stop-color="#9d7a3a"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 5 L115 23 V61 C115 90 93 112 64 123 C35 112 13 90 13 61 V23 Z" fill="url(#shieldFill)" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 15 L105 29.5 V60 C105 83 88 101 64 111 C40 101 23 83 23 60 V29.5 Z" fill="none" stroke="#d6b56c" stroke-opacity="0.38" stroke-width="1.4"/>
+  <path d="M35 36 H93 M35 91 H93" stroke="#d6b56c" stroke-opacity="0.28" stroke-width="1.2"/>
+  <polygon points="64.00,24.00 67.17,32.63 76.36,32.98 69.14,38.67 71.64,47.52 64.00,42.40 56.36,47.52 58.86,38.67 51.64,32.98 60.83,32.63" fill="url(#gold)"/>
+  <text x="64" y="83" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="1.5" fill="#f0cf86">MP</text>
+  <path d="M48 99 L56 103 L64 97 L72 103 L80 99" fill="none" stroke="#d6b56c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
